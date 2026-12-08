@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142B4A">
+  <meta name="description" content="FINTRACK membantu mengelola pengeluaran, dana darurat, dan tabungan.">
+  <title>FINTRACK — Atur Uangmu, Rencanakan Masa Depanmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="app">
+    <section id="auth-view" class="auth-shell">
+      <div class="auth-brand">
+        <a class="brand" href="#"><span class="brand-mark">F</span> FINTRACK</a>
+        <div class="auth-copy">
+          <span class="eyebrow">ATUR UANGMU, RENCANAKAN MASA DEPANMU</span>
+          <h1>Keuangan lebih terarah, masa depan lebih siap.</h1>
+          <p>Kelola pengeluaran, bangun dana darurat, dan capai target tabungan dalam satu tempat.</p>
+          <div class="feature-pills"><span>✓ Pengeluaran terkontrol</span><span>✓ Dana darurat</span><span>✓ Target tabungan</span></div>
+        </div>
+        <small>© 2026 FINTRACK</small>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-tabs"><button class="tab active" data-auth="login">Masuk</button><button class="tab" data-auth="register">Buat Akun</button></div>
+        <form id="login-form" class="auth-form">
+          <h2>Selamat datang kembali</h2><p>Masuk untuk melanjutkan pengelolaan keuanganmu.</p>
+          <label>Email<input name="email" type="email" placeholder="nama@email.com" required autocomplete="email"></label>
+          <label>Kata sandi<input name="password" type="password" placeholder="Masukkan kata sandi" required autocomplete="current-password"></label>
+          <button class="btn primary full" type="submit">Masuk ke FINTRACK</button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <h2>Mulai perjalanan finansialmu</h2><p>Buat akun FINTRACK secara gratis.</p>
+          <label>Nama lengkap<input name="name" type="text" placeholder="Nama lengkap" required minlength="2"></label>
+          <label>Email<input name="email" type="email" placeholder="nama@email.com" required></label>
+          <label>Kata sandi<input name="password" type="password" placeholder="Minimal 8 karakter" required minlength="8"></label>
+          <label>Konfirmasi kata sandi<input name="confirm" type="password" placeholder="Ulangi kata sandi" required minlength="8"></label>
+          <button class="btn primary full" type="submit">Buat Akun</button>
+        </form>
+        <div class="auth-note">Data keuanganmu disimpan secara pribadi pada akunmu.</div>
+      </div>
+    </section>
+
+    <section id="app-view" class="app-shell hidden">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">F</span> FINTRACK</a>
+        <div class="side-label">MENU UTAMA</div>
+        <nav class="side-nav">
+          <button class="nav-link active" data-page="dashboard"><span>⌂</span> Beranda</button>
+          <button class="nav-link" data-page="spending"><span>▤</span> Pengeluaran</button>
+          <button class="nav-link" data-page="emergency"><span>◈</span> Dana Darurat</button>
+          <button class="nav-link" data-page="savings"><span>◎</span> Tabungan</button>
+        </nav>
+        <div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="side-avatar">F</div><div><strong id="side-name">Pengguna</strong><small id="side-email"></small></div></div><button class="nav-link" data-page="profile"><span>⚙</span> Profil & Pengaturan</button><button class="nav-link logout" id="logout-btn"><span>↪</span> Keluar</button></div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar"><button id="mobile-menu" class="icon-btn" aria-label="Buka menu">☰</button><div><span class="top-kicker">RUANG KEUANGAN PRIBADIMU</span><strong id="page-title">Beranda</strong></div><div class="top-user"><div class="avatar" id="top-avatar">F</div><span id="top-name">Pengguna</span></div></header>
+        <div class="content">
+          <section id="page-dashboard" class="page">
+            <div class="welcome-row"><div><p class="muted" id="today-label"></p><h1>Halo, <span id="greeting-name">Teman</span>! 👋</h1><p class="muted">Yuk, lihat kondisi keuanganmu hari ini.</p></div><button class="btn primary" data-open-transaction>＋ Tambah Transaksi</button></div>
+            <div class="balance-card"><div><span class="balance-label">SALDO TERSEDIA</span><button id="toggle-balance" class="balance-toggle">Tampilkan</button><h2 id="available-balance">Rp0</h2><p>Uang yang belum dialokasikan ke pengeluaran, dana darurat, atau tabungan.</p></div><div class="balance-decoration">F</div></div>
+            <div class="section-heading"><div><h2>Ringkasan Keuangan</h2><p class="muted">Gambaran kondisi keuanganmu</p></div></div>
+            <div class="summary-grid">
+              <article class="metric-card"><span class="metric-icon income-icon">↙</span><small>Total Pemasukan</small><strong id="total-income">Rp0</strong><span class="metric-foot">Akumulasi pemasukan</span></article>
+              <article class="metric-card"><span class="metric-icon expense-icon">↗</span><small>Total Pengeluaran</small><strong id="total-expenses">Rp0</strong><span class="metric-foot">Akumulasi pengeluaran</span></article>
+              <article class="metric-card"><span class="metric-icon emergency-icon">◈</span><small>Dana Darurat</small><strong id="total-emergency">Rp0</strong><span class="metric-foot">Dana yang disisihkan</span></article>
+              <article class="metric-card"><span class="metric-icon savings-icon">◎</span><small>Total Tabungan</small><strong id="total-savings">Rp0</strong><span class="metric-foot">Seluruh target tabungan</span></article>
+            </div>
+            <div class="dashboard-grid">
+              <article class="panel"><div class="panel-heading"><div><h3>Anggaran Bulan Ini</h3><p class="muted">Pantau batas pengeluaranmu</p></div><button class="text-btn" data-page="spending">Atur anggaran →</button></div><div class="budget-numbers"><strong id="budget-spent">Rp0</strong><span id="budget-total">dari Rp0</span></div><div class="progress-track"><div id="budget-progress" class="progress-fill"></div></div><div class="progress-meta"><span id="budget-percent">0% digunakan</span><span id="budget-left">Sisa Rp0</span></div></article>
+              <article class="panel"><div class="panel-heading"><div><h3>Progres Dana Darurat</h3><p class="muted">Bangun perlindungan finansial</p></div><button class="text-btn" data-page="emergency">Lihat detail →</button></div><div class="fund-center"><div class="ring" id="emergency-ring"><div><strong id="emergency-percent">0%</strong><small>tercapai</small></div></div><div><strong id="emergency-balance-small">Rp0</strong><p class="muted">dari <span id="emergency-target-small">Rp0</span></p></div></div></article>
+            </div>
+            <article class="panel recent-panel"><div class="panel-heading"><div><h3>Aktivitas Terbaru</h3><p class="muted">Catatan transaksi terakhirmu</p></div><button class="text-btn" data-page="spending">Lihat semua →</button></div><div id="recent-list" class="table-wrap"></div></article>
+          </section>
+
+          <section id="page-spending" class="page hidden">
+            <div class="page-intro"><div><span class="eyebrow">SMART SPENDING</span><h1>Pengelolaan Pengeluaran</h1><p class="muted">Catat pemasukan dan pengeluaran agar uangmu lebih terarah.</p></div><button class="btn primary" data-open-transaction>＋ Tambah Transaksi</button></div>
+            <div class="summary-grid three"><article class="metric-card"><small>Anggaran Bulan Ini</small><strong id="spending-budget">Rp0</strong></article><article class="metric-card"><small>Pengeluaran Bulan Ini</small><strong id="spending-spent">Rp0</strong></article><article class="metric-card"><small>Sisa Anggaran</small><strong id="spending-remaining">Rp0</strong></article></div>
+            <div class="panel budget-editor"><div><h3>Atur Anggaran Bulanan</h3><p class="muted">Tentukan batas pengeluaran untuk bulan ini.</p></div><form id="budget-form" class="inline-form"><input name="amount" type="number" min="1" step="1" placeholder="Nominal anggaran" required><button class="btn primary">Simpan Anggaran</button></form></div>
+            <article class="panel"><div class="panel-heading"><div><h3>Riwayat Transaksi</h3><p class="muted">Daftar pemasukan dan pengeluaranmu</p></div><select id="transaction-filter"><option value="">Semua transaksi</option><option value="INCOME">Pemasukan</option><option value="EXPENSE">Pengeluaran</option></select></div><div id="transactions-list" class="table-wrap"></div></article>
+          </section>
+
+          <section id="page-emergency" class="page hidden">
+            <div class="page-intro"><div><span class="eyebrow">FINANCIAL SECURITY</span><h1>Dana Darurat</h1><p class="muted">Siapkan dana cadangan untuk kebutuhan yang tidak terduga.</p></div></div>
+            <div class="fund-hero panel"><div><small>DANA DARURAT TERKUMPUL</small><h2 id="emergency-balance">Rp0</h2><p class="muted">Target: <strong id="emergency-target">Rp0</strong></p><div class="progress-track"><div id="emergency-progress" class="progress-fill mint"></div></div><p id="emergency-progress-text" class="muted">0% dari target</p></div><div class="fund-actions"><button class="btn primary" id="deposit-emergency">＋ Tambah Dana</button><button class="btn secondary" id="withdraw-emergency">− Catat Penggunaan</button></div></div>
+            <div class="panel budget-editor"><div><h3>Target Dana Darurat</h3><p class="muted">Kamu bisa menyesuaikan target kapan saja.</p></div><form id="emergency-target-form" class="inline-form"><input name="target" type="number" min="1" required placeholder="Target dana"><button class="btn primary">Simpan Target</button></form></div>
+            <article class="panel"><div class="panel-heading"><div><h3>Riwayat Dana Darurat</h3><p class="muted">Setiap penambahan dan penggunaan dana</p></div></div><div id="emergency-history" class="table-wrap"></div></article>
+          </section>
+
+          <section id="page-savings" class="page hidden">
+            <div class="page-intro"><div><span class="eyebrow">YOUR SAVINGS GOALS</span><h1>Tabungan</h1><p class="muted">Buat target dan wujudkan rencana finansialmu.</p></div><button class="btn primary" id="add-goal">＋ Buat Target</button></div>
+            <div id="savings-grid" class="goals-grid"></div>
+          </section>
+
+          <section id="page-profile" class="page hidden">
+            <div class="page-intro"><div><span class="eyebrow">ACCOUNT SETTINGS</span><h1>Profil & Pengaturan</h1><p class="muted">Kelola informasi akun FINTRACK milikmu.</p></div></div>
+            <article class="panel profile-panel"><div class="profile-avatar avatar" id="profile-avatar">F</div><div><h2 id="profile-name">Nama Pengguna</h2><p class="muted" id="profile-email">email</p></div></article>
+            <article class="panel"><h3>Informasi Profil</h3><form id="profile-form" class="form-grid"><label>Nama lengkap<input name="name" required minlength="2"></label><label>Email<input id="profile-email-input" disabled></label><button class="btn primary">Simpan Perubahan</button></form></article>
+            <article class="panel danger-panel"><h3>Zona Berbahaya</h3><p class="muted">Menghapus akun akan menghapus data keuangan yang terkait dan tidak dapat dibatalkan.</p><button id="delete-account" class="btn danger">Hapus Akun</button></article>
+            <p class="legal-note">FINTRACK adalah alat pencatatan keuangan pribadi, bukan layanan perbankan atau penasihat keuangan. <a href="/privacy.html">Kebijakan Privasi</a> · <a href="/terms.html">Ketentuan Penggunaan</a></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="transaction-dialog" class="modal">
+    <form id="transaction-form" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow">CATAT KEUANGAN</span><h2>Tambah Transaksi</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Tutup">×</button></div>
+      <label>Jenis transaksi<select name="type"><option value="EXPENSE">Pengeluaran</option><option value="INCOME">Pemasukan</option></select></label>
+      <label>Nominal (Rupiah)<input name="amount" type="number" min="1" step="1" placeholder="Contoh: 50000" required></label>
+      <label>Kategori<select name="category"><option>Makanan</option><option>Transportasi</option><option>Pendidikan</option><option>Komunikasi</option><option>Hiburan</option><option>Kebutuhan Pribadi</option><option>Lainnya</option><option>Gaji / Pemasukan</option></select></label>
+      <label>Tanggal<input name="date" type="date" required></label>
+      <label>Catatan<input name="description" maxlength="200" placeholder="Contoh: Makan siang"></label>
+      <div class="modal-actions"><button type="button" class="btn secondary close-dialog">Batal</button><button class="btn primary" type="submit">Simpan Transaksi</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="fund-dialog" class="modal">
+    <form id="fund-form" method="dialog"><div class="modal-head"><h2 id="fund-dialog-title">Tambah Dana</h2><button type="button" class="icon-btn close-dialog">×</button></div><input type="hidden" name="type"><label>Nominal (Rupiah)<input name="amount" type="number" min="1" required></label><label>Tanggal<input name="date" type="date" required></label><label>Catatan<input name="description" maxlength="200"></label><div class="modal-actions"><button type="button" class="btn secondary close-dialog">Batal</button><button class="btn primary">Simpan</button></div></form>
+  </dialog>
+
+  <dialog id="goal-dialog" class="modal">
+    <form id="goal-form" method="dialog"><div class="modal-head"><h2>Buat Target Tabungan</h2><button type="button" class="icon-btn close-dialog">×</button></div><label>Nama target<input name="name" required minlength="2" placeholder="Contoh: Laptop baru"></label><label>Target nominal<input name="target" type="number" min="1" required></label><label>Tanggal target (opsional)<input name="targetDate" type="date"></label><div class="modal-actions"><button type="button" class="btn secondary close-dialog">Batal</button><button class="btn primary">Buat Target</button></div></form>
+  </dialog>
+
+  <dialog id="goal-transaction-dialog" class="modal">
+    <form id="goal-transaction-form" method="dialog"><div class="modal-head"><h2 id="goal-transaction-title">Transaksi Tabungan</h2><button type="button" class="icon-btn close-dialog">×</button></div><input type="hidden" name="goalId"><input type="hidden" name="type"><label>Nominal<input name="amount" type="number" min="1" required></label><label>Tanggal<input name="date" type="date" required></label><label>Catatan<input name="description" maxlength="200"></label><div class="modal-actions"><button type="button" class="btn secondary close-dialog">Batal</button><button class="btn primary">Simpan</button></div></form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>

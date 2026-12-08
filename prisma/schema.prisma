@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum FundTransactionType {
+  DEPOSIT
+  WITHDRAWAL
+}
+
+model User {
+  id                   String                    @id @default(uuid())
+  name                 String
+  email                String                    @unique
+  passwordHash         String
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+  transactions         Transaction[]
+  budgets              Budget[]
+  emergencyFund        EmergencyFund?
+  emergencyTransactions EmergencyFundTransaction[]
+  savingsGoals         SavingsGoal[]
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  userId      String
+  type        TransactionType
+  amount      BigInt
+  category    String
+  description String          @default("")
+  date        DateTime
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+model Budget {
+  id        String   @id @default(uuid())
+  userId    String
+  month     String
+  amount    BigInt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, month])
+}
+
+model EmergencyFund {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  target    BigInt   @default(0)
+  balance   BigInt   @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmergencyFundTransaction {
+  id          String               @id @default(uuid())
+  userId      String
+  type        FundTransactionType
+  amount      BigInt
+  description String               @default("")
+  date        DateTime
+  createdAt   DateTime             @default(now())
+  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+model SavingsGoal {
+  id           String               @id @default(uuid())
+  userId       String
+  name         String
+  target       BigInt
+  balance      BigInt               @default(0)
+  targetDate   DateTime?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions SavingsTransaction[]
+
+  @@index([userId])
+}
+
+model SavingsTransaction {
+  id          String               @id @default(uuid())
+  goalId      String
+  type        FundTransactionType
+  amount      BigInt
+  description String               @default("")
+  date        DateTime
+  createdAt   DateTime             @default(now())
+  goal        SavingsGoal          @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId, date])
+}
